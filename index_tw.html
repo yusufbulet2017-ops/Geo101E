@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yusuf İslam Bület | Geomatics Engineering</title>
+    <title>Yusuf İslam Bület (010250625) | Geomatics Engineering</title>
     <style>
         :root {
             --bg: #0f172a;
@@ -29,34 +29,29 @@
         }
         header {
             background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
-            padding: 40px 20px;
+            padding: 36px 20px;
             text-align: center;
             border-bottom: 1px solid var(--border);
         }
         header h1 {
             font-size: 2rem;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             letter-spacing: 0.5px;
         }
-        header p {
-            color: #a7f3d0;
-            font-size: 1.05rem;
-            font-weight: 500;
-        }
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 16px;
-        }
-        .tag {
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.4);
+        header .student-id {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.5);
             color: #6ee7b7;
-            padding: 4px 12px;
+            font-weight: 700;
+            padding: 3px 14px;
             border-radius: 999px;
-            font-size: 0.85rem;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+        header p {
+            color: #cbd5e1;
+            font-size: 1rem;
         }
         .container {
             max-width: 960px;
@@ -147,6 +142,17 @@
         button:hover {
             background: var(--accent-hover);
         }
+        button.secondary {
+            background: #334155;
+            color: #f8fafc;
+            width: auto;
+            padding: 7px 14px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        button.secondary:hover {
+            background: #475569;
+        }
         .result-box {
             margin-top: 14px;
             padding: 12px;
@@ -169,7 +175,7 @@
         }
         .table-wrap {
             overflow-x: auto;
-            margin-top: 16px;
+            margin-top: 12px;
         }
         table {
             width: 100%;
@@ -206,6 +212,11 @@
             padding: 6px;
             text-align: center;
         }
+        .coord-table input {
+            padding: 6px 8px;
+            font-size: 0.88rem;
+            min-width: 85px;
+        }
         footer {
             text-align: center;
             color: var(--muted);
@@ -218,26 +229,11 @@
 
 <header>
     <h1>Yusuf İslam Bület</h1>
-    <p>Undergraduate Student in Geomatics Engineering &mdash; Istanbul Technical University (İTÜ)</p>
-    <div class="tags">
-        <span class="tag">Photogrammetry</span>
-        <span class="tag">LiDAR &amp; 3D Point Clouds</span>
-        <span class="tag">Surveying</span>
-        <span class="tag">Python &amp; GIS</span>
-    </div>
+    <div class="student-id">Student ID: 010250625</div>
+    <p>Department of Geomatics Engineering &bull; Istanbul Technical University (İTÜ)</p>
 </header>
 
 <div class="container">
-
-    <!-- About Section -->
-    <section class="card">
-        <h2>About Me</h2>
-        <p style="color: #cbd5e1; font-size: 0.96rem;">
-            Hello! I am a Geomatics Engineering student at Istanbul Technical University (İTÜ). 
-            My academic and technical interests focus on surveying computations, photogrammetry, LiDAR point cloud processing, 
-            and developing automated spatial analysis tools. Below are interactive web applications designed for core Geomatics Engineering calculations as part of the GEO 101E Term Project.
-        </p>
-    </section>
 
     <!-- Application 1: Fundamental Calculations -->
     <section class="card">
@@ -338,9 +334,63 @@
         </div>
     </section>
 
-    <!-- Application 3: Matrix Multiplication -->
+    <!-- Application 3: 2D Coordinate Transformation -->
     <section class="card">
-        <h2>3. Matrix Multiplication (Up to 5&times;5)</h2>
+        <h2>3. 2D Coordinate Transformation (Helmert / Similarity)</h2>
+        <p class="desc">Enter coordinates of at least 2 common points in both Source (Local) and Target (Global) systems to compute transformation parameters and transform a new point.</p>
+        
+        <button class="secondary" onclick="addCommonPointRow()">+ Add Common Point</button>
+        <div class="table-wrap" style="margin-top:0; margin-bottom:16px;">
+            <table class="coord-table">
+                <thead>
+                    <tr>
+                        <th>Point</th>
+                        <th>Source x (m)</th>
+                        <th>Source y (m)</th>
+                        <th>Target X (m)</th>
+                        <th>Target Y (m)</th>
+                    </tr>
+                </thead>
+                <tbody id="common_points_tbody">
+                    <tr>
+                        <td>P1</td>
+                        <td><input type="number" step="any" class="src_x" value="100.00"></td>
+                        <td><input type="number" step="any" class="src_y" value="100.00"></td>
+                        <td><input type="number" step="any" class="trg_x" value="5100.00"></td>
+                        <td><input type="number" step="any" class="trg_y" value="8200.00"></td>
+                    </tr>
+                    <tr>
+                        <td>P2</td>
+                        <td><input type="number" step="any" class="src_x" value="200.00"></td>
+                        <td><input type="number" step="any" class="src_y" value="250.00"></td>
+                        <td><input type="number" step="any" class="trg_x" value="5250.00"></td>
+                        <td><input type="number" step="any" class="trg_y" value="8300.00"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="sub-box" style="margin-bottom:12px;">
+            <h3>New Point to Transform (Source Coordinates)</h3>
+            <div class="grid-2">
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>New Point - x<sub>new</sub> (m)</label>
+                    <input type="number" id="new_x" step="any" value="150.00">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>New Point - y<sub>new</sub> (m)</label>
+                    <input type="number" id="new_y" step="any" value="175.00">
+                </div>
+            </div>
+        </div>
+
+        <button onclick="calcTransformation()">Transform New Point Coordinates</button>
+        <div class="result-box" id="res_trans"></div>
+    </section>
+
+    <!-- Application 4: Matrix Multiplication -->
+    <section class="card">
+        <h2>4. Matrix Multiplication (Up to 5&times;5)</h2>
         <p class="desc">Select dimensions (max 5&times;5) for Matrix A (m &times; n) and Matrix B (n &times; p), enter values, and compute A &times; B.</p>
         
         <div class="matrix-controls">
@@ -391,7 +441,7 @@
 </div>
 
 <footer>
-    GEO 101E Introduction to Information Technologies &bull; Term Project &bull; İTÜ Geomatics Engineering
+    GEO 101E Introduction to Information Technologies &bull; Term Project &bull; Yusuf İslam Bület (010250625)
 </footer>
 
 <script>
@@ -407,9 +457,7 @@
             return;
         }
 
-        // Convert grad to radians: rad = grad * PI / 200
         const rad = tab * Math.PI / 200;
-        // Standard Geomatics convention: X = Northing (cos), Y = Easting (sin)
         const xb = xa + sab * Math.cos(rad);
         const yb = ya + sab * Math.sin(rad);
 
@@ -436,7 +484,6 @@
         const dy = yb - ya;
         const sab = Math.hypot(dx, dy);
 
-        // Azimuth in grads (0 to 400)
         let rad = Math.atan2(dy, dx);
         let grad = rad * 200 / Math.PI;
         if (grad < 0) grad += 400;
@@ -484,6 +531,86 @@
             tbody.innerHTML += row;
         }
         document.getElementById('angle_table_wrap').style.display = 'block';
+    }
+
+    // Add Row for Common Points
+    function addCommonPointRow() {
+        const tbody = document.getElementById('common_points_tbody');
+        const count = tbody.rows.length + 1;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>P${count}</td>
+            <td><input type="number" step="any" class="src_x" placeholder="x${count}"></td>
+            <td><input type="number" step="any" class="src_y" placeholder="y${count}"></td>
+            <td><input type="number" step="any" class="trg_x" placeholder="X${count}"></td>
+            <td><input type="number" step="any" class="trg_y" placeholder="Y${count}"></td>
+        `;
+        tbody.appendChild(tr);
+    }
+
+    // 2D Helmert Similarity Transformation (Least Squares)
+    function calcTransformation() {
+        const sx = Array.from(document.querySelectorAll('.src_x')).map(i => parseFloat(i.value));
+        const sy = Array.from(document.querySelectorAll('.src_y')).map(i => parseFloat(i.value));
+        const tx = Array.from(document.querySelectorAll('.trg_x')).map(i => parseFloat(i.value));
+        const ty = Array.from(document.querySelectorAll('.trg_y')).map(i => parseFloat(i.value));
+
+        let pts = [];
+        for (let i = 0; i < sx.length; i++) {
+            if (!isNaN(sx[i]) && !isNaN(sy[i]) && !isNaN(tx[i]) && !isNaN(ty[i])) {
+                pts.push({ x: sx[i], y: sy[i], X: tx[i], Y: ty[i] });
+            }
+        }
+
+        if (pts.length < 2) {
+            alert("Please enter valid coordinates for at least 2 common points.");
+            return;
+        }
+
+        const nx = parseFloat(document.getElementById('new_x').value);
+        const ny = parseFloat(document.getElementById('new_y').value);
+        if (isNaN(nx) || isNaN(ny)) {
+            alert("Please enter valid coordinates for the new point.");
+            return;
+        }
+
+        // Centroids
+        const n = pts.length;
+        const mx = pts.reduce((s, p) => s + p.x, 0) / n;
+        const my = pts.reduce((s, p) => s + p.y, 0) / n;
+        const mX = pts.reduce((s, p) => s + p.X, 0) / n;
+        const mY = pts.reduce((s, p) => s + p.Y, 0) / n;
+
+        let numA = 0, numB = 0, den = 0;
+        for (const p of pts) {
+            const dx = p.x - mx;
+            const dy = p.y - my;
+            const dX = p.X - mX;
+            const dY = p.Y - mY;
+            numA += dx * dX + dy * dY;
+            numB += dx * dY - dy * dX;
+            den += dx * dx + dy * dy;
+        }
+
+        if (den === 0) {
+            alert("Common points cannot be identical.");
+            return;
+        }
+
+        const a = numA / den;
+        const b = numB / den;
+        const tx0 = mX - (a * mx - b * my);
+        const ty0 = mY - (b * mx + a * my);
+
+        const newX = tx0 + a * nx - b * ny;
+        const newY = ty0 + b * nx + a * ny;
+
+        const box = document.getElementById('res_trans');
+        box.style.display = 'block';
+        box.innerHTML = `<strong>Transformed Coordinates:</strong><br>
+                         X<sub>new</sub> = ${newX.toFixed(4)} m<br>
+                         Y<sub>new</sub> = ${newY.toFixed(4)} m<br>
+                         <span style="color:#94a3b8; font-size:0.85rem;">Parameters: a = ${a.toFixed(6)}, b = ${b.toFixed(6)}, t<sub>X</sub> = ${tx0.toFixed(4)}, t<sub>Y</sub> = ${ty0.toFixed(4)}</span>`;
     }
 
     // Matrix Builder
@@ -535,7 +662,7 @@
         const n = parseInt(document.getElementById('mat_n').value);
         const p = parseInt(document.getElementById('mat_p').value);
 
-        let A = [], B = [], C = [];
+        let A = [], B = [];
         for (let i = 0; i < m; i++) {
             A[i] = [];
             for (let j = 0; j < n; j++) {
@@ -572,7 +699,6 @@
         box.innerHTML = html;
     }
 
-    // Initialize default 2x2 matrices on load
     window.onload = buildMatrices;
 </script>
 
